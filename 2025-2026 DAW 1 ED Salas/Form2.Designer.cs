@@ -44,6 +44,7 @@
             this.cbSala.Name = "cbSala";
             this.cbSala.Size = new System.Drawing.Size(121, 21);
             this.cbSala.TabIndex = 0;
+            this.cbSala.SelectedIndexChanged += new System.EventHandler(this.cbSala_SelectedIndexChanged);
             // 
             // btnVender
             // 
@@ -53,6 +54,7 @@
             this.btnVender.TabIndex = 1;
             this.btnVender.Text = "VENDER ENTRADA";
             this.btnVender.UseVisualStyleBackColor = true;
+            this.btnVender.Click += new System.EventHandler(this.btnVender_Click);
             // 
             // btnVaciar
             // 
@@ -62,6 +64,7 @@
             this.btnVaciar.TabIndex = 2;
             this.btnVaciar.Text = "VACIAR SALA";
             this.btnVaciar.UseVisualStyleBackColor = true;
+            this.btnVaciar.Click += new System.EventHandler(this.btnVaciar_Click);
             // 
             // lblButacasLibres
             // 

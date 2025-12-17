@@ -12,9 +12,22 @@ namespace _2025_2026_DAW_1_ED_Salas
 {
     public partial class Form1 : Form
     {
+        private SalaModel[] cine;
+
         public Form1()
         {
             InitializeComponent();
+        }
+
+        public Form1(SalaModel[] cine)
+        {
+            InitializeComponent();
+            this.cine = cine;
+
+            for (int i = 0; i < cine.Length; i++)
+            {
+                cbSala.Items.Add("Sala " + (i + 1));
+            }
         }
 
         private void btnTerminado_Click(object sender, EventArgs e)
@@ -25,6 +38,8 @@ namespace _2025_2026_DAW_1_ED_Salas
             float entrada;
 
             SalaModel miSala;
+
+            int posicion;
 
             pelicula = txtPelicula.Text;
             aforo = (int)nudAforo.Value;
@@ -50,7 +65,17 @@ namespace _2025_2026_DAW_1_ED_Salas
             miSala = new SalaModel(
                 pelicula, aforo, ocupadas, entrada);
 
-            limpiar();
+            posicion = cbSala.SelectedIndex;
+
+            if (posicion == -1)
+            {
+                MessageBox.Show("ERES TONTO");
+            }
+            else
+            {
+                cine[posicion] = miSala;
+                limpiar();
+            }
         }
 
         private void limpiar()
